@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>رزومه‌ساز</title>
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">رزومه‌ساز</div>
+        <button onclick="downloadPDF()" class="btn-download">
+            <i class="fas fa-download"></i> دانلود PDF
+        </button>
+    </header>
+
+    <div class="main">
+        <div class="form-sidebar">
+           
+            <h2>اطلاعات شخصی</h2>
+            <div class="input-group">
+                <label>عکس پروفایل</label>
+                <input type="file" id="photo-upload" accept="image/*">
+            </div>
+            <div class="input-group">
+                <label>شکل عکس</label>
+                <div class="shape-buttons">
+                    <button onclick="setPhotoShape('circle')" class="shape-btn active" id="shape-circle">دایره</button>
+                    <button onclick="setPhotoShape('square')" class="shape-btn" id="shape-square">مربع</button>
+                    <button onclick="setPhotoShape('rect')" class="shape-btn" id="shape-rect">مستطیل</button>
+                </div>
+            </div>
+
+            <div class="input-group"><label>نام کامل</label><input type="text" id="full-name" value="علی رضایی" oninput="updatePreview()"></div>
+            <div class="input-group"><label>عنوان شغلی</label><input type="text" id="job-title" value="مهندس نرم‌افزار ارشد" oninput="updatePreview()"></div>
+            <div class="input-group"><label>تخصص</label><input type="text" id="specialty" value="توسعه وب و هوش مصنوعی" oninput="updatePreview()"></div>
+
+            <div class="grid-2">
+                <div class="input-group"><label>تلفن</label><input type="text" id="phone" value="۰۹۱۲۱۲۳۴۵۶۷" oninput="updatePreview()"></div>
+                <div class="input-group"><label>ایمیل</label><input type="text" id="email" value="ali.rezaei@email.com" oninput="updatePreview()"></div>
+            </div>
+            <div class="grid-2">
+                <div class="input-group"><label>لینکدین</label><input type="text" id="linkedin" value="linkedin.com/in/alirezaei" oninput="updatePreview()"></div>
+                <div class="input-group"><label>گیت‌هاب</label><input type="text" id="github" value="github.com/alirezaei" oninput="updatePreview()"></div>
+            </div>
+
+            <div class="input-group"><label>آدرس</label><input type="text" id="address" value="تهران، ایران" oninput="updatePreview()"></div>
+            <div class="input-group"><label>درباره من</label><textarea id="about" oninput="updatePreview()">توسعه‌دهنده نرم‌افزار با بیش از ۸ سال تجربه...</textarea></div>
+
+            
+            <h2>تجربیات شغلی</h2>
+            <div id="experiences-container"></div>
+            <button onclick="addExperience()" class="btn-add">+ افزودن تجربه</button>
+
+            <h2>تحصیلات</h2>
+            <div id="educations-container"></div>
+            <button onclick="addEducation()" class="btn-add">+ افزودن مدرک</button>
+
+            <h2>مهارت‌ها</h2>
+            <div id="skills-container"></div>
+            <button onclick="addSkill()" class="btn-add">+ افزودن مهارت</button>
+
+            <h2>زبان‌ها</h2>
+            <div id="languages-container"></div>
+            <button onclick="addLanguage()" class="btn-add">+ افزودن زبان</button>
+
+            <h2>تم‌های رنگی</h2>
+            <div class="themes" id="themes-container"></div>
+        </div>
+
+        
+        <div class="preview-area">
+            <div class="preview-controls">
+                <button onclick="zoomOut()" class="zoom-btn">-</button>
+                <span id="zoom-level" class="zoom-text">100%</span>
+                <button onclick="zoomIn()" class="zoom-btn">+</button>
+                <button onclick="resetZoom()" class="reset-btn">ریست</button>
+            </div>
+            <div class="preview-wrapper" id="preview-wrapper">
+                <div class="resume" id="resume">
+                    <header class="resume-header" id="resume-header">
+                        <div class="photo-wrapper circle" id="photo-wrapper">
+                            <img id="preview-photo" src="https://via.placeholder.com/160" alt="">
+                        </div>
+                        <div class="header-text">
+                            <h1 id="preview-name">علی رضایی</h1>
+                            <h2 id="preview-title">مهندس نرم‌افزار ارشد</h2>
+                            <p id="preview-specialty">توسعه وب و هوش مصنوعی</p>
+                            <div class="contact-info" id="preview-contact"></div>
+                        </div>
+                    </header>
+
+                    <div class="resume-content">
+                        <div class="left-col">
+                            <section><h3 class="section-title"><i class="fas fa-user"></i> درباره من</h3><p id="preview-about"></p></section>
+                            <section><h3 class="section-title"><i class="fas fa-briefcase"></i> تجربیات شغلی</h3><div id="preview-experiences"></div></section>
+                            <section><h3 class="section-title"><i class="fas fa-graduation-cap"></i> تحصیلات</h3><div id="preview-educations"></div></section>
+                        </div>
+                        <div class="right-col">
+                            <section><h3 class="section-title"><i class="fas fa-code"></i> مهارت‌ها</h3><div id="preview-skills"></div></section>
+                            <section><h3 class="section-title"><i class="fas fa-language"></i> زبان‌ها</h3><div id="preview-languages"></div></section>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
